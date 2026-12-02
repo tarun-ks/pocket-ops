@@ -1,0 +1,6 @@
+Apple M5 Max
+logical cpus: 18
+memory bytes: 38654705664
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
