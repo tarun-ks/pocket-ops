@@ -1,0 +1,10 @@
+{
+  "recorded": "2026-11-29",
+  "ollama_version": "0.40.19",
+  "models": [
+    {"tag": "qwen3:1.7b",   "tier": "tiny",  "digest": "8f68893c685c", "params": "2.0B",  "arch": "qwen3", "quant": "Q4_K_M", "ctx": 40960,  "thinking_capable": true},
+    {"tag": "llama3.2:3b",  "tier": "small", "digest": "a80c4f17acd5", "params": "3.2B",  "arch": "llama", "quant": "Q4_K_M", "ctx": 131072, "thinking_capable": false},
+    {"tag": "phi4-mini",    "tier": "small", "digest": "78fad5d182a7", "params": "3.8B",  "arch": "phi3",  "quant": "Q4_K_M", "ctx": 131072, "thinking_capable": false},
+    {"tag": "qwen3:8b",     "tier": "mid",   "digest": "500a1f067a9f", "params": "8.2B",  "arch": "qwen3", "quant": "Q4_K_M", "ctx": 40960,  "thinking_capable": true}
+  ]
+}

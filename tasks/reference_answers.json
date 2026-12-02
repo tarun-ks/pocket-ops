@@ -1,0 +1,1941 @@
+{
+ "book-1": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "## Hotel Aurora"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "Lisbon"
+     },
+     {
+      "id": "t3",
+      "component": "Text",
+      "text": "$120/night"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "t3"
+      ]
+     },
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "col"
+     }
+    ]
+   }
+  }
+ ],
+ "book-2": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "name",
+      "component": "Text",
+      "text": {
+       "@path": "/name"
+      }
+     },
+     {
+      "id": "rating",
+      "component": "Text",
+      "text": {
+       "@path": "/rating"
+      }
+     },
+     {
+      "id": "rtype",
+      "component": "Text",
+      "text": {
+       "@path": "type"
+      }
+     },
+     {
+      "id": "rprice",
+      "component": "Text",
+      "text": {
+       "@path": "price"
+      }
+     },
+     {
+      "id": "book_t",
+      "component": "Text",
+      "text": "Book"
+     },
+     {
+      "id": "book",
+      "component": "Button",
+      "child": "book_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "book_room",
+        "context": {
+         "room_id": {
+          "@path": "room_id"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "room",
+      "component": "Row",
+      "children": [
+       "rtype",
+       "rprice",
+       "book"
+      ]
+     },
+     {
+      "id": "rooms",
+      "component": "List",
+      "children": {
+       "componentId": "room",
+       "path": "/rooms"
+      },
+      "direction": "vertical"
+     },
+     {
+      "id": "back_t",
+      "component": "Text",
+      "text": "Back to results"
+     },
+     {
+      "id": "back",
+      "component": "Button",
+      "child": "back_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "go_back"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "name",
+       "rating",
+       "rooms",
+       "back"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "hotel_id": "H-100",
+     "name": "Hotel Aurora",
+     "rating": "4.6",
+     "rooms": [
+      {
+       "room_id": "R1",
+       "type": "Double",
+       "price": "120"
+      },
+      {
+       "room_id": "R2",
+       "type": "Suite",
+       "price": "210"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "book-3": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "## Maria Santos"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "Check-in: 2026-12-14"
+     },
+     {
+      "id": "t3",
+      "component": "Text",
+      "text": "Total: $480"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "t3"
+      ]
+     },
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "col"
+     }
+    ]
+   }
+  }
+ ],
+ "book-4": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "## Maria Santos"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "2026-12-14 to 2026-12-18"
+     },
+     {
+      "id": "reason",
+      "component": "TextField",
+      "label": "Reason for cancelling",
+      "value": {
+       "@path": "/reason"
+      },
+      "variant": "longText"
+     },
+     {
+      "id": "cancel_t",
+      "component": "Text",
+      "text": "Confirm cancellation"
+     },
+     {
+      "id": "cancel",
+      "component": "Button",
+      "child": "cancel_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "cancel_booking"
+       }
+      }
+     },
+     {
+      "id": "keep_t",
+      "component": "Text",
+      "text": "Keep booking"
+     },
+     {
+      "id": "keep",
+      "component": "Button",
+      "child": "keep_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "keep_booking"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "reason",
+       "cancel",
+       "keep"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "book-5": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "name",
+      "component": "Text",
+      "text": {
+       "@path": "/name"
+      }
+     },
+     {
+      "id": "rating",
+      "component": "Text",
+      "text": {
+       "@path": "/rating"
+      }
+     },
+     {
+      "id": "head",
+      "component": "Row",
+      "children": [
+       "name",
+       "rating"
+      ]
+     },
+     {
+      "id": "div",
+      "component": "Divider"
+     },
+     {
+      "id": "rtype",
+      "component": "Text",
+      "text": {
+       "@path": "type"
+      }
+     },
+     {
+      "id": "rprice",
+      "component": "Text",
+      "text": {
+       "@path": "price"
+      }
+     },
+     {
+      "id": "book_t",
+      "component": "Text",
+      "text": "Book"
+     },
+     {
+      "id": "book",
+      "component": "Button",
+      "child": "book_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "book_room",
+        "context": {
+         "room_id": {
+          "@path": "room_id"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "room",
+      "component": "Row",
+      "children": [
+       "rtype",
+       "rprice",
+       "book"
+      ]
+     },
+     {
+      "id": "rooms",
+      "component": "List",
+      "children": {
+       "componentId": "room",
+       "path": "/rooms"
+      },
+      "direction": "vertical"
+     },
+     {
+      "id": "wish_t",
+      "component": "Text",
+      "text": "Add to wishlist"
+     },
+     {
+      "id": "wish",
+      "component": "Button",
+      "child": "wish_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "add_wishlist"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "head",
+       "div",
+       "rooms",
+       "wish"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "hotel_id": "H-205",
+     "name": "Seaside Inn",
+     "rating": "4.2",
+     "rooms": [
+      {
+       "room_id": "R1",
+       "type": "Single",
+       "price": "85"
+      },
+      {
+       "room_id": "R2",
+       "type": "Double",
+       "price": "110"
+      },
+      {
+       "room_id": "R3",
+       "type": "Family",
+       "price": "160"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "appr-1": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t0",
+      "component": "Text",
+      "text": "Jon Pierce"
+     },
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "$340.50"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "Team offsite dinner"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "t0",
+       "t1",
+       "t2"
+      ]
+     },
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "col"
+     }
+    ]
+   }
+  }
+ ],
+ "appr-2": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "## Aisha Khan"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "2026-12-22 to 2026-12-31"
+     },
+     {
+      "id": "t3",
+      "component": "Text",
+      "text": "7 days"
+     },
+     {
+      "id": "ok_t",
+      "component": "Text",
+      "text": "Approve"
+     },
+     {
+      "id": "ok",
+      "component": "Button",
+      "child": "ok_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "approve_request"
+       }
+      }
+     },
+     {
+      "id": "no_t",
+      "component": "Text",
+      "text": "Reject"
+     },
+     {
+      "id": "no",
+      "component": "Button",
+      "child": "no_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "reject_request"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "t3",
+       "ok",
+       "no"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "appr-3": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t0",
+      "component": "Text",
+      "text": "Northwind Supplies"
+     },
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "Total $2150.00"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "14 items"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "t0",
+       "t1",
+       "t2"
+      ]
+     },
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "col"
+     }
+    ]
+   }
+  }
+ ],
+ "appr-4": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "## Jon Pierce"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "$340.50"
+     },
+     {
+      "id": "cm",
+      "component": "TextField",
+      "label": "Approver comment",
+      "value": {
+       "@path": "/comment"
+      },
+      "variant": "longText"
+     },
+     {
+      "id": "ok_t",
+      "component": "Text",
+      "text": "Approve"
+     },
+     {
+      "id": "ok",
+      "component": "Button",
+      "child": "ok_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "approve_request"
+       }
+      }
+     },
+     {
+      "id": "no_t",
+      "component": "Text",
+      "text": "Reject"
+     },
+     {
+      "id": "no",
+      "component": "Button",
+      "child": "no_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "reject_request"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "cm",
+       "ok",
+       "no"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "appr-5": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "v",
+      "component": "Text",
+      "text": {
+       "@path": "/vendor"
+      }
+     },
+     {
+      "id": "tot",
+      "component": "Text",
+      "text": {
+       "@path": "/total"
+      }
+     },
+     {
+      "id": "sc",
+      "component": "Column",
+      "children": [
+       "v",
+       "tot"
+      ]
+     },
+     {
+      "id": "sum",
+      "component": "Card",
+      "child": "sc"
+     },
+     {
+      "id": "sn",
+      "component": "Text",
+      "text": {
+       "@path": "step"
+      }
+     },
+     {
+      "id": "ss",
+      "component": "Text",
+      "text": {
+       "@path": "status"
+      }
+     },
+     {
+      "id": "step",
+      "component": "Row",
+      "children": [
+       "sn",
+       "ss"
+      ]
+     },
+     {
+      "id": "steps",
+      "component": "List",
+      "children": {
+       "componentId": "step",
+       "path": "/steps"
+      },
+      "direction": "vertical"
+     },
+     {
+      "id": "ok_t",
+      "component": "Text",
+      "text": "Approve"
+     },
+     {
+      "id": "ok",
+      "component": "Button",
+      "child": "ok_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "approve_request"
+       }
+      }
+     },
+     {
+      "id": "chg_t",
+      "component": "Text",
+      "text": "Request changes"
+     },
+     {
+      "id": "chg",
+      "component": "Button",
+      "child": "chg_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "request_changes"
+       }
+      }
+     },
+     {
+      "id": "no_t",
+      "component": "Text",
+      "text": "Reject"
+     },
+     {
+      "id": "no",
+      "component": "Button",
+      "child": "no_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "reject_request"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "sum",
+       "steps",
+       "ok",
+       "chg",
+       "no"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "po_id": "PO-31",
+     "vendor": "Northwind Supplies",
+     "total": "2150.00",
+     "steps": [
+      {
+       "step": "Manager review",
+       "status": "Approved"
+      },
+      {
+       "step": "Finance review",
+       "status": "Pending"
+      },
+      {
+       "step": "Director sign-off",
+       "status": "Waiting"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "dash-1": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "Revenue: $48200"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "Orders: 612"
+     },
+     {
+      "id": "t3",
+      "component": "Text",
+      "text": "Refunds: 17"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "t3"
+      ]
+     },
+     {
+      "id": "kpi",
+      "component": "Card",
+      "child": "col"
+     },
+     {
+      "id": "ref_t",
+      "component": "Text",
+      "text": "Refresh"
+     },
+     {
+      "id": "ref",
+      "component": "Button",
+      "child": "ref_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "refresh_dashboard"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "kpi",
+       "ref"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "dash-2": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "title",
+      "component": "Text",
+      "text": "# Sales dashboard"
+     },
+     {
+      "id": "revenue_v",
+      "component": "Text",
+      "text": {
+       "@path": "/revenue"
+      }
+     },
+     {
+      "id": "revenue_l",
+      "component": "Text",
+      "text": "Revenue"
+     },
+     {
+      "id": "revenue_c",
+      "component": "Column",
+      "children": [
+       "revenue_l",
+       "revenue_v"
+      ]
+     },
+     {
+      "id": "revenue_k",
+      "component": "Card",
+      "child": "revenue_c"
+     },
+     {
+      "id": "orders_v",
+      "component": "Text",
+      "text": {
+       "@path": "/orders"
+      }
+     },
+     {
+      "id": "orders_l",
+      "component": "Text",
+      "text": "Orders"
+     },
+     {
+      "id": "orders_c",
+      "component": "Column",
+      "children": [
+       "orders_l",
+       "orders_v"
+      ]
+     },
+     {
+      "id": "orders_k",
+      "component": "Card",
+      "child": "orders_c"
+     },
+     {
+      "id": "refunds_v",
+      "component": "Text",
+      "text": {
+       "@path": "/refunds"
+      }
+     },
+     {
+      "id": "refunds_l",
+      "component": "Text",
+      "text": "Refunds"
+     },
+     {
+      "id": "refunds_c",
+      "component": "Column",
+      "children": [
+       "refunds_l",
+       "refunds_v"
+      ]
+     },
+     {
+      "id": "refunds_k",
+      "component": "Card",
+      "child": "refunds_c"
+     },
+     {
+      "id": "kpis",
+      "component": "Row",
+      "children": [
+       "revenue_k",
+       "orders_k",
+       "refunds_k"
+      ]
+     },
+     {
+      "id": "pn",
+      "component": "Text",
+      "text": {
+       "@path": "name"
+      }
+     },
+     {
+      "id": "pu",
+      "component": "Text",
+      "text": {
+       "@path": "units"
+      }
+     },
+     {
+      "id": "prow",
+      "component": "Row",
+      "children": [
+       "pn",
+       "pu"
+      ]
+     },
+     {
+      "id": "prods",
+      "component": "List",
+      "children": {
+       "componentId": "prow",
+       "path": "/top_products"
+      },
+      "direction": "vertical"
+     },
+     {
+      "id": "exp_t",
+      "component": "Text",
+      "text": "Export report"
+     },
+     {
+      "id": "exp",
+      "component": "Button",
+      "child": "exp_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "export_report"
+       }
+      }
+     },
+     {
+      "id": "ref_t",
+      "component": "Text",
+      "text": "Refresh"
+     },
+     {
+      "id": "ref",
+      "component": "Button",
+      "child": "ref_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "refresh_dashboard"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "title",
+       "kpis",
+       "prods",
+       "exp",
+       "ref"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "week": "2026-W48",
+     "revenue": "48200",
+     "orders": "612",
+     "refunds": "17",
+     "top_products": [
+      {
+       "name": "Trail Shoes",
+       "units": "210"
+      },
+      {
+       "name": "Rain Jacket",
+       "units": "174"
+      },
+      {
+       "name": "Water Bottle",
+       "units": "133"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "dash-3": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "pn",
+      "component": "Text",
+      "text": {
+       "@path": "name"
+      }
+     },
+     {
+      "id": "pu",
+      "component": "Text",
+      "text": {
+       "@path": "units"
+      }
+     },
+     {
+      "id": "prow",
+      "component": "Row",
+      "children": [
+       "pn",
+       "pu"
+      ]
+     },
+     {
+      "id": "root",
+      "component": "List",
+      "children": {
+       "componentId": "prow",
+       "path": "/products"
+      },
+      "direction": "vertical"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "products": [
+      {
+       "name": "Trail Shoes",
+       "units": "210"
+      },
+      {
+       "name": "Rain Jacket",
+       "units": "174"
+      },
+      {
+       "name": "Water Bottle",
+       "units": "133"
+      },
+      {
+       "name": "Daypack",
+       "units": "121"
+      },
+      {
+       "name": "Headlamp",
+       "units": "98"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "dash-4": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "## api-01"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "Status: Degraded"
+     },
+     {
+      "id": "t3",
+      "component": "Text",
+      "text": "Uptime: 99.2%"
+     },
+     {
+      "id": "t4",
+      "component": "Text",
+      "text": "Error rate: 2.4%"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ]
+     },
+     {
+      "id": "c",
+      "component": "Card",
+      "child": "col"
+     },
+     {
+      "id": "ack_t",
+      "component": "Text",
+      "text": "Acknowledge alert"
+     },
+     {
+      "id": "ack",
+      "component": "Button",
+      "child": "ack_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "ack_alert"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "c",
+       "ack"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "dash-5": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "open_v",
+      "component": "Text",
+      "text": {
+       "@path": "/open"
+      }
+     },
+     {
+      "id": "open_l",
+      "component": "Text",
+      "text": "Open"
+     },
+     {
+      "id": "open_c",
+      "component": "Column",
+      "children": [
+       "open_l",
+       "open_v"
+      ]
+     },
+     {
+      "id": "closed_v",
+      "component": "Text",
+      "text": {
+       "@path": "/closed"
+      }
+     },
+     {
+      "id": "closed_l",
+      "component": "Text",
+      "text": "Closed"
+     },
+     {
+      "id": "closed_c",
+      "component": "Column",
+      "children": [
+       "closed_l",
+       "closed_v"
+      ]
+     },
+     {
+      "id": "overdue_v",
+      "component": "Text",
+      "text": {
+       "@path": "/overdue"
+      }
+     },
+     {
+      "id": "overdue_l",
+      "component": "Text",
+      "text": "Overdue"
+     },
+     {
+      "id": "overdue_c",
+      "component": "Column",
+      "children": [
+       "overdue_l",
+       "overdue_v"
+      ]
+     },
+     {
+      "id": "counts",
+      "component": "Row",
+      "children": [
+       "open_c",
+       "closed_c",
+       "overdue_c"
+      ]
+     },
+     {
+      "id": "ti",
+      "component": "Text",
+      "text": {
+       "@path": "id"
+      }
+     },
+     {
+      "id": "tt",
+      "component": "Text",
+      "text": {
+       "@path": "title"
+      }
+     },
+     {
+      "id": "tp",
+      "component": "Text",
+      "text": {
+       "@path": "priority"
+      }
+     },
+     {
+      "id": "trow",
+      "component": "Row",
+      "children": [
+       "ti",
+       "tt",
+       "tp"
+      ]
+     },
+     {
+      "id": "tix",
+      "component": "List",
+      "children": {
+       "componentId": "trow",
+       "path": "/tickets"
+      },
+      "direction": "vertical"
+     },
+     {
+      "id": "asg_t",
+      "component": "Text",
+      "text": "Assign"
+     },
+     {
+      "id": "asg",
+      "component": "Button",
+      "child": "asg_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "assign_ticket"
+       }
+      }
+     },
+     {
+      "id": "esc_t",
+      "component": "Text",
+      "text": "Escalate"
+     },
+     {
+      "id": "esc",
+      "component": "Button",
+      "child": "esc_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "escalate_ticket"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "counts",
+       "tix",
+       "asg",
+       "esc"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "open": "42",
+     "closed": "318",
+     "overdue": "5",
+     "tickets": [
+      {
+       "id": "T-1041",
+       "title": "Login page error",
+       "priority": "High"
+      },
+      {
+       "id": "T-1040",
+       "title": "Invoice PDF missing",
+       "priority": "Medium"
+      },
+      {
+       "id": "T-1039",
+       "title": "Slow search results",
+       "priority": "Low"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "form-1": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "in",
+      "component": "Text",
+      "text": {
+       "@path": "name"
+      }
+     },
+     {
+      "id": "ip",
+      "component": "Text",
+      "text": {
+       "@path": "price"
+      }
+     },
+     {
+      "id": "irow",
+      "component": "Row",
+      "children": [
+       "in",
+       "ip"
+      ]
+     },
+     {
+      "id": "items",
+      "component": "List",
+      "children": {
+       "componentId": "irow",
+       "path": "/items"
+      },
+      "direction": "vertical"
+     },
+     {
+      "id": "tot",
+      "component": "Text",
+      "text": {
+       "@path": "/total"
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "items",
+       "tot"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "cart_id": "C-5",
+     "total": "42.50",
+     "items": [
+      {
+       "name": "Canvas Tote",
+       "price": "24.00"
+      },
+      {
+       "name": "Steel Bottle",
+       "price": "18.50"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "form-2": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "f1",
+      "component": "TextField",
+      "label": "Full name",
+      "value": {
+       "@path": "/full_name"
+      },
+      "variant": "shortText"
+     },
+     {
+      "id": "f2",
+      "component": "TextField",
+      "label": "Street",
+      "value": {
+       "@path": "/street"
+      },
+      "variant": "shortText"
+     },
+     {
+      "id": "f3",
+      "component": "TextField",
+      "label": "City",
+      "value": {
+       "@path": "/city"
+      },
+      "variant": "shortText"
+     },
+     {
+      "id": "f4",
+      "component": "TextField",
+      "label": "Postal code",
+      "value": {
+       "@path": "/postal_code"
+      },
+      "variant": "shortText"
+     },
+     {
+      "id": "save_t",
+      "component": "Text",
+      "text": "Save address"
+     },
+     {
+      "id": "save",
+      "component": "Button",
+      "child": "save_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "save_address"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "save"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "full_name": "Priya Nair",
+     "street": "14 Elm Street",
+     "city": "Austin",
+     "postal_code": "78701"
+    }
+   }
+  }
+ ],
+ "form-3": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "t1",
+      "component": "Text",
+      "text": "Items: 3"
+     },
+     {
+      "id": "t2",
+      "component": "Text",
+      "text": "Subtotal: $96.00"
+     },
+     {
+      "id": "t3",
+      "component": "Text",
+      "text": "Shipping: $5.99"
+     },
+     {
+      "id": "t4",
+      "component": "Text",
+      "text": "Total: $101.99"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ]
+     },
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "col"
+     }
+    ]
+   }
+  }
+ ],
+ "form-4": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "c1",
+      "component": "CheckBox",
+      "label": "Email alerts",
+      "value": {
+       "@path": "/email_alerts"
+      }
+     },
+     {
+      "id": "c2",
+      "component": "CheckBox",
+      "label": "SMS alerts",
+      "value": {
+       "@path": "/sms_alerts"
+      }
+     },
+     {
+      "id": "save_t",
+      "component": "Text",
+      "text": "Save settings"
+     },
+     {
+      "id": "save",
+      "component": "Button",
+      "child": "save_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "save_settings"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "c1",
+       "c2",
+       "save"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "email_alerts": true,
+     "sms_alerts": false
+    }
+   }
+  }
+ ],
+ "form-5": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "main",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "main",
+    "components": [
+     {
+      "id": "n",
+      "component": "Text",
+      "text": {
+       "@path": "/item_count"
+      }
+     },
+     {
+      "id": "tot",
+      "component": "Text",
+      "text": {
+       "@path": "/total"
+      }
+     },
+     {
+      "id": "sc",
+      "component": "Column",
+      "children": [
+       "n",
+       "tot"
+      ]
+     },
+     {
+      "id": "sum",
+      "component": "Card",
+      "child": "sc"
+     },
+     {
+      "id": "f1",
+      "component": "TextField",
+      "label": "Full name",
+      "value": {
+       "@path": "/full_name"
+      },
+      "variant": "shortText"
+     },
+     {
+      "id": "f2",
+      "component": "TextField",
+      "label": "Street",
+      "value": {
+       "@path": "/street"
+      },
+      "variant": "shortText"
+     },
+     {
+      "id": "f3",
+      "component": "TextField",
+      "label": "City",
+      "value": {
+       "@path": "/city"
+      },
+      "variant": "shortText"
+     },
+     {
+      "id": "speed",
+      "component": "ChoicePicker",
+      "variant": "mutuallyExclusive",
+      "options": [
+       {
+        "label": "Standard",
+        "value": "standard"
+       },
+       {
+        "label": "Express",
+        "value": "express"
+       }
+      ],
+      "value": {
+       "@path": "/delivery"
+      }
+     },
+     {
+      "id": "place_t",
+      "component": "Text",
+      "text": "Place order"
+     },
+     {
+      "id": "place",
+      "component": "Button",
+      "child": "place_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "place_order"
+       }
+      }
+     },
+     {
+      "id": "cancel_t",
+      "component": "Text",
+      "text": "Cancel"
+     },
+     {
+      "id": "cancel",
+      "component": "Button",
+      "child": "cancel_t",
+      "variant": "primary",
+      "action": {
+       "event": {
+        "name": "cancel_checkout"
+       }
+      }
+     },
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "sum",
+       "f1",
+       "f2",
+       "f3",
+       "speed",
+       "place",
+       "cancel"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "main",
+    "path": "/",
+    "value": {
+     "item_count": "2",
+     "total": "42.50",
+     "full_name": "Priya Nair",
+     "street": "14 Elm Street",
+     "city": "Austin",
+     "delivery": [
+      "standard"
+     ]
+    }
+   }
+  }
+ ]
+}
