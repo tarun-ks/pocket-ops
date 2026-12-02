@@ -1,0 +1,12 @@
+[project]
+name = "pocketops"
+version = "1.0.0"
+description = "Pocket Ops: a small local model picks a screen, deterministic code builds valid A2UI v1.0, a guard checks it, the official renderer draws it"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.15"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
