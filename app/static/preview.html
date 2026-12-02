@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Ops template preview</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css">
+<style> body { margin: 0; background: var(--bg); } #host { max-width: 640px; margin: 0 auto; padding: 24px 16px; } </style></head><body class="preview"><div class="frame" style="border:0;background:transparent"><div id="host"></div></div>
+<script src="pocketops.js"></script>
+<script>
+ const q = new URLSearchParams(location.search);
+ document.documentElement.dataset.theme = q.get('theme') || 'light';
+ fetch('preview.json').then(r => r.json()).then(all => {
+   const pr = new PocketRenderer(document.getElementById('host'), { onAction: a => console.log('action', JSON.stringify(a)) });
+   window.__pr = pr; pr.render(all[q.get('t') || 'approvals']); setTimeout(() => { window.__rendered = true; }, 300);
+ });
+</script></body></html>

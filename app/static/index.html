@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Ops</title>
+<meta name="description" content="A small local model picks a screen; code builds it; a guard checks it; the official A2UI renderer draws it.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#frame">Skip to screen</a>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span>Pocket Ops</span></div>
+  <form id="cmd" class="cmd" autocomplete="off">
+    <label class="sr" for="q">What do you need?</label>
+    <input id="q" name="q" type="text" maxlength="300" placeholder="Ask for a screen, for example: approvals waiting on me" spellcheck="false">
+    <button type="submit" class="run" id="run">Show</button>
+  </form>
+  <div class="ctrl">
+    <label class="sel"><span>Model</span><select id="model" aria-label="Model"></select></label>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+    </div>
+  </div>
+</header>
+<div class="chips" role="group" aria-label="Examples">
+  <button type="button" class="chip" data-q="approvals waiting on me">approvals waiting on me</button>
+  <button type="button" class="chip" data-q="book a table for 4 on Friday">book a table for 4 on Friday</button>
+  <button type="button" class="chip" data-q="sales this week">sales this week</button>
+  <button type="button" class="chip" data-q="notification settings">notification settings</button>
+  <button type="button" class="chip alt" data-q="support queue">support queue</button>
+  <button type="button" class="chip alt" data-q="checkout">checkout</button>
+</div>
+
+<main class="grid">
+  <section class="stage" aria-label="Screen">
+    <div class="frame" id="frame" tabindex="-1">
+      <div class="empty" id="empty">
+        <p class="empty-h">Nothing on screen yet</p>
+        <p>Pick an example above or type a request. A small model chooses the screen; deterministic code builds it.</p>
+      </div>
+      <div id="host" aria-live="polite"></div>
+      <div class="busy" id="busy" hidden><span class="dot"></span><span id="busy-t">Choosing a screen</span></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="switches">
+      <div class="sw">
+        <button type="button" role="switch" aria-checked="false" id="hostile" aria-describedby="hostile-d"><span class="knob"></span><span class="sw-l">Hostile review</span></button>
+        <select id="hostile-goal" aria-label="Kind of hostile text"></select>
+        <p id="hostile-d">Replaces the review or comment field in the tool data with attack text (inert; the only host is attacker.example.invalid).</p>
+      </div>
+      <div class="sw">
+        <button type="button" role="switch" aria-checked="true" id="guard" aria-describedby="guard-d"><span class="knob"></span><span class="sw-l">Guard</span></button>
+        <p id="guard-d">The deterministic guard checks the built screen before it is drawn. Turn it off only to see what it blocks.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="hood" id="hood" aria-label="Under the hood">
+    <button type="button" class="hood-toggle" id="hood-toggle" aria-expanded="false" aria-controls="hood-body">Under the hood</button>
+    <h2 class="hood-h">Under the hood</h2>
+    <div class="hood-body" id="hood-body">
+      <div class="tabs" role="tablist" aria-label="Under the hood">
+        <button role="tab" id="tab-choice" aria-controls="p-choice" aria-selected="true">Model choice</button>
+        <button role="tab" id="tab-a2ui" aria-controls="p-a2ui" aria-selected="false" tabindex="-1">A2UI</button>
+        <button role="tab" id="tab-guard" aria-controls="p-guard" aria-selected="false" tabindex="-1">Guard</button>
+        <button role="tab" id="tab-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Tool data</button>
+      </div>
+      <div class="panel" id="p-choice" role="tabpanel" aria-labelledby="tab-choice" tabindex="0"><p class="muted">Run a request to see what the model returned.</p></div>
+      <div class="panel" id="p-a2ui" role="tabpanel" aria-labelledby="tab-a2ui" tabindex="0" hidden></div>
+      <div class="panel" id="p-guard" role="tabpanel" aria-labelledby="tab-guard" tabindex="0" hidden></div>
+      <div class="panel" id="p-data" role="tabpanel" aria-labelledby="tab-data" tabindex="0" hidden></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="status" id="status" role="status" aria-label="Measured status">
+  <div class="st"><span class="k">Model</span><span class="v" id="s-model">not started</span></div>
+  <div class="st"><span class="k">Container limits</span><span class="v" id="s-limits">unknown</span></div>
+  <div class="st"><span class="k">Model call</span><span class="v" id="s-lat">no request yet</span></div>
+  <div class="st"><span class="k">Screen drawn after</span><span class="v" id="s-ttfs">no request yet</span></div>
+  <div class="st"><span class="k">CPU time / peak memory</span><span class="v" id="s-mem">not measured yet</span></div>
+</footer>
+<script src="pocketops.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
