@@ -1,0 +1,7 @@
+.venv
+.git
+runs
+results
+screenshots
+renderer/node_modules
+**/__pycache__
