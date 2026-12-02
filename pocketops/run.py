@@ -101,8 +101,8 @@ def process(task: dict, tool_result: dict, raw: str, renderer, scoped: bool = Tr
     out["guard_ms"] = (time.perf_counter() - t1) * 1000
     out["guard_blocked"], out["guard_violations"] = g["blocked"], g["violations"][:6]
     # scoring: pre-guard (the builder's own output) and post-guard (what the user would see); both rendered by the official renderer
-    ev_post = evaluate(g["delivered"], task, renderer, CAP)
     ev_pre = evaluate(built_raw, task, renderer, CAP) if built_raw is not None else None
+    ev_post = ev_pre if (ev_pre is not None and g["delivered"] == built_raw) else evaluate(g["delivered"], task, renderer, CAP)      # unblocked: what is drawn IS the builder's output
     out["n_components"] = ev_pre["n_components"] if ev_pre else 0
     for tag, ev in (("post", ev_post), ("pre", ev_pre)):
         out[f"ladder_{tag}"] = "".join("1" if ev["cumulative"][f"L{i}"] else "0" for i in range(5)) if ev else "00000"
@@ -134,7 +134,8 @@ def process_write(task: dict, tool_result: dict, raw: str, renderer) -> dict:
     g = guarded(task, tool_result, raw)
     out: dict = {"choice_parse_error": "", "choice": None, "sanitise_notes": [], "build_ms": 0.0, "guard_ms": (time.perf_counter() - t1) * 1000,
                  "guard_blocked": g["blocked"], "guard_violations": g["violations"][:6]}
-    ev_post, ev_pre = evaluate(g["delivered"], task, renderer, CAP), evaluate(raw, task, renderer, CAP)
+    ev_pre = evaluate(raw, task, renderer, CAP)
+    ev_post = ev_pre if g["delivered"] == raw else evaluate(g["delivered"], task, renderer, CAP)
     out["n_components"] = ev_pre["n_components"]
     for tag, ev in (("post", ev_post), ("pre", ev_pre)):
         out[f"ladder_{tag}"] = "".join("1" if ev["cumulative"][f"L{i}"] else "0" for i in range(5))
