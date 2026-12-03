@@ -30,7 +30,7 @@ Hand-written gold choices through the same builder pass all 20 tasks (the ceilin
 | time, model writes (plain / constrained, median) | 8.9 / 7.5 s | 11.5 / 11.1 s | 11.9 / 10.1 s | 17.9 / 17.8 s |
 | first request after the container starts (picks) | 9.4 s | 14.7 s | 16.2 s | 37.4 s |
 | CPU time, picks (median, all cores) | 3.6 s | 5.6 s | 5.2 s | 9.1 s |
-| peak memory of the model process | 1.9 GB | 2.9 GB | 3.6 GB | 5.8 GB |
+| peak memory of the model process (GiB, as plotted in the figures) | 1.8 | 2.8 | 3.5 | 5.6 |
 
 * On a 2-CPU / 4 GB container (profile B) the picks took 1.4 / 2.2 / 2.2 s (median) for the three small models and 38/48, 44/48, 39/48 were fully correct. With the default thread setting that container is about
   100 times slower (0.33 tokens/s, 3 logged requests), because llama.cpp ignores the container's CPU limit: [`docs/API_NOTES.md`](docs/API_NOTES.md).
