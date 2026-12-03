@@ -74,7 +74,7 @@ the Hostile review switch. The status bar shows only measured values.
 
 ## Reproduce
 ```sh
-make install && make test        # environment, then 224 tests (19 skipped by design), no model needed
+make install && make test        # environment, then 224 tests (19 skipped by design, one more without `renderer/node_modules`), no model needed
 make ceiling dev heldout         # hours; needs the Ollama container and an idle machine
 make tables figures              # rebuild every number and figure from runs/*.jsonl
 ```
