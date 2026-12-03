@@ -1,8 +1,8 @@
 # One entry point per step. See docs/REPRODUCE.md for prerequisites (Python 3.15, node for the front-end build, Docker/Colima for the container runs).
-PY ?= python
+PY ?= .venv/bin/python
 
 install:                 # Python environment (uv) and the headless browser
-	uv venv --python 3.15 .venv && . .venv/bin/activate && uv pip install -r requirements.lock && python -m playwright install chromium
+	uv venv --python 3.15 .venv && uv pip install --python .venv/bin/python -r requirements.lock && .venv/bin/python -m playwright install chromium
 
 renderer:                # rebuild the committed bundles from renderer/package-lock.json (needs node)
 	./scripts/build_renderer.sh
