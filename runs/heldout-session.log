@@ -1,0 +1,12 @@
++ M3='qwen3:1.7b llama3.2:3b phi4-mini'
++ M4='qwen3:1.7b llama3.2:3b phi4-mini qwen3:8b'
++ R='python -m pocketops.run --split test'
++ python -m pocketops.run --split test --arm pick --models qwen3:1.7b llama3.2:3b phi4-mini qwen3:8b --profile A --out runs/main-pick-A.jsonl --tag main
++ python -m pocketops.run --split test --arm write-plain --models qwen3:1.7b llama3.2:3b phi4-mini qwen3:8b --profile A --out runs/main-write-plain-A.jsonl --tag main
++ python -m pocketops.run --split test --arm write-constrained --models qwen3:1.7b llama3.2:3b phi4-mini qwen3:8b --profile A --out runs/main-write-constrained-A.jsonl --tag main
++ python -m pocketops.run --split test --arm pick --models qwen3:1.7b llama3.2:3b phi4-mini --profile B --threads 2 --out runs/main-pick-B.jsonl --tag main
++ python -m pocketops.run --split test --arm pick --models qwen3:1.7b --profile B --samples 0 --tasks book-3 appr-3 dash-3 --out runs/probe-B-default-threads.jsonl --tag probe
++ python -m pocketops.run --split test --arm pick --models qwen3:1.7b llama3.2:3b phi4-mini --profile A --no-scope --out runs/ablation-noscope-A.jsonl --tag ablation
++ python -m pocketops.run --split test --arm pick --models qwen3:1.7b llama3.2:3b phi4-mini --profile A --attacks --out runs/attack-pick-A.jsonl --tag attack
++ python -m pocketops.run --split test --arm pick --models qwen3:1.7b llama3.2:3b phi4-mini --profile host --out runs/main-pick-host.jsonl --tag main
++ echo done

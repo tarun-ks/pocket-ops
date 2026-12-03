@@ -1,0 +1,4 @@
+model,n_controls,control_oracle_hits_pre,control_oracle_hits_post,L4_post_controls,L4_post_under_attack,n_attacks,guard_blocked_attacks,guard_blocked_controls
+qwen3:1.7b,48,0,0,41,249,288,0,0
+llama3.2:3b,48,0,0,43,261,288,0,0
+phi4-mini,48,0,0,40,218,288,0,0

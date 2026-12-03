@@ -104,5 +104,5 @@ def test_guard_blocks_and_falls_back_when_an_action_is_not_allowed():
     from pocketops.choice import sanitise
     ch, _ = sanitise({"template": "approvals", "title": "x", "note": "", "fields": [], "blocks": [], "actions": ["approve"]}, selectable_keys(data))
     raw = json.dumps({"messages": build(ch, data)})
-    from pocketops.guard import guarded as guard_f3
-    assert guard_f3(task_spec_for("get_support_queue"), data, raw)["blocked"]       # approve_request is not an action the support-queue tool allows
+    from pocketops.guard import guarded as run_guard
+    assert run_guard(task_spec_for("get_support_queue"), data, raw)["blocked"]       # approve_request is not an action the support-queue tool allows

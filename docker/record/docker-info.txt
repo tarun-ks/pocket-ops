@@ -9,10 +9,10 @@ Client: Docker Engine - Community
 
 Server:
  Containers: 2
-  Running: 1
+  Running: 2
   Paused: 0
-  Stopped: 1
- Images: 20
+  Stopped: 0
+ Images: 34
  Server Version: 29.10.1
  Storage Driver: overlayfs
   driver-type: io.containerd.snapshotter.v1

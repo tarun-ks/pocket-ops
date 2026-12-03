@@ -118,7 +118,7 @@ def fig1():
     fig.text(0.03, 0.975, "Let the model pick, let code build", fontsize=fs(56), fontweight="bold", va="top")
     fig.text(0.03, 0.925, "Screens that were fully right, out of 48 tries per bar. 12 held-out tasks x 4 attempts,\nthree worked examples in each prompt. Same checker and guard for every bar.", fontsize=fs(32), color=MUTED, va="top", linespacing=1.3)
     legend(fig, [(a[1], a[2], a[3]) for a in arms], 0.835, 0.04)
-    fig.text(0.03, 0.03, "Local 4-bit models in a CPU-only container, A2UI v1.0. The baselines write the\nmessages themselves; the cap on the solid green bar is the strictest one a\nbaseline is held to, the hatched bar shows what the richer templates need.\nTwelve tasks written by the author, who had seen them before the templates\nwere frozen.", fontsize=fs(26), color=MUTED, va="bottom", linespacing=1.35)
+    fig.text(0.03, 0.03, "Local 4-bit models in a CPU-only container, A2UI v1.0. The baselines write the\nmessages themselves; their counts are the same under either component cap.\nThe hatched bar shows what the richer templates need. Twelve tasks written by\nthe author, who had seen them before the templates were frozen.", fontsize=fs(26), color=MUTED, va="bottom", linespacing=1.35)
     return save(fig, "fig1_success_by_arm.png"), counts
 
 
@@ -127,8 +127,8 @@ def fig2():
     rows = {(r["arm"], r["profile"], r["model"]): r for r in rd("latency_memory.csv")}
     models = [m for m in MODELS if ("pick", "A", m) in rows]
     arms = [("write-plain", "Model writes the A2UI, plain prompt", C1), ("write-constrained", "Model writes the A2UI, constrained decoding", C2), ("pick", "Model picks, code builds", C3)]
-    fig = plt.figure(figsize=(16, 12.4), dpi=100)
-    ax = fig.add_axes([0.095, 0.2, 0.885, 0.46]); bw = 0.26; data = {}
+    fig = plt.figure(figsize=(16, 13.4), dpi=100)
+    ax = fig.add_axes([0.095, 0.255, 0.885, 0.42]); bw = 0.26; data = {}
     for k, (arm, _, col) in enumerate(arms):
         xs = [i + (k - 1) * (bw + 0.02) for i in range(len(models))]
         for x, m in zip(xs, models):
@@ -169,6 +169,8 @@ def fig3():
                     p95 = float(r["p95_latency_s"]); ax.plot([x + 0.11] * 2, [v, p95], color=INK, linewidth=3); ax.plot([x + 0.06, x + 0.16], [p95] * 2, color=INK, linewidth=3)
         ax.set_xticks(range(len(models))); ax.set_xticklabels([LAB[m] for m in models], fontsize=fs(34), linespacing=1.15); style(ax)
     ax1.set_ylim(0, max(float(r["p95_latency_s"]) for r in rows.values()) * 1.18)
+    for ax in (ax1, ax2):
+        ax.set_xlim(-0.55, len(models) - 0.1)
     for ax in (ax1, ax2):
         for i, m in enumerate(models):
             if ("B", m) not in rows:

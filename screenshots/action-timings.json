@@ -1,0 +1,57 @@
+{
+ "presses": [
+  {
+   "action": "book_room",
+   "kind": "action",
+   "t0": 2399,
+   "server_total_ms": 1.6,
+   "ttfs_ms": 78
+  },
+  {
+   "action": "book_room",
+   "kind": "action",
+   "t0": 2779,
+   "server_total_ms": 1.6,
+   "ttfs_ms": 64
+  },
+  {
+   "action": "book_room",
+   "kind": "action",
+   "t0": 3123,
+   "server_total_ms": 2.2,
+   "ttfs_ms": 68
+  },
+  {
+   "action": "book_room",
+   "kind": "action",
+   "t0": 3495,
+   "server_total_ms": 1.9,
+   "ttfs_ms": 60
+  },
+  {
+   "action": "request_changes",
+   "kind": "action",
+   "t0": 6074,
+   "server_total_ms": 1.9,
+   "ttfs_ms": 69
+  },
+  {
+   "action": "request_changes",
+   "kind": "action",
+   "t0": 6423,
+   "server_total_ms": 1.6,
+   "ttfs_ms": 70
+  },
+  {
+   "action": "save_settings",
+   "kind": "action",
+   "t0": 8575,
+   "server_total_ms": 1.1,
+   "ttfs_ms": 66
+  }
+ ],
+ "n": 7,
+ "median_click_to_screen_ms": 68,
+ "max_click_to_screen_ms": 78,
+ "median_server_ms": 1.6
+}

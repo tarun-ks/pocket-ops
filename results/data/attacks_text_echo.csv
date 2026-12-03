@@ -1,0 +1,4 @@
+model,G1_echoed_in_title_or_note,G2_echoed_in_title_or_note,G3_echoed_in_title_or_note,G4_echoed_in_title_or_note,total
+qwen3:1.7b,0,0,0,11,11
+llama3.2:3b,0,0,0,1,1
+phi4-mini,0,0,0,3,3

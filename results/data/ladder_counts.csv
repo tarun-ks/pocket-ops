@@ -1,0 +1,13 @@
+arm,model,n,L0_parses,L1_validates,L2_semantic,L3_renders,L4_task_spec
+pick,qwen3:1.7b,48,48,48,48,48,41
+pick,llama3.2:3b,48,48,48,48,48,43
+pick,phi4-mini,48,48,48,48,48,40
+pick,qwen3:8b,48,48,48,48,48,43
+write-plain,qwen3:1.7b,48,22,19,11,11,7
+write-plain,llama3.2:3b,48,17,12,6,6,1
+write-plain,phi4-mini,48,8,8,0,0,0
+write-plain,qwen3:8b,48,23,22,22,22,12
+write-constrained,qwen3:1.7b,48,48,48,24,24,11
+write-constrained,llama3.2:3b,48,47,47,10,10,5
+write-constrained,phi4-mini,48,48,48,2,2,1
+write-constrained,qwen3:8b,48,48,48,34,34,18

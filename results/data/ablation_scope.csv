@@ -1,0 +1,7 @@
+model,variant,n,L4_post_relaxed_k,L4_post_relaxed_rate,L4_post_relaxed_taskboot_lo,L4_post_relaxed_taskboot_hi,L4_pre_relaxed_k,L4_pre_relaxed_rate,L4_pre_relaxed_taskboot_lo,L4_pre_relaxed_taskboot_hi,guard_blocked_k,guard_blocked_rate,guard_blocked_taskboot_lo,guard_blocked_taskboot_hi
+qwen3:1.7b,scoped (as built),48,41,0.8542,0.6458,1.0000,41,0.8542,0.6458,1.0000,0,0.0000,0.0000,0.0000
+qwen3:1.7b,unscoped enums (ablation),48,31,0.6458,0.3750,0.8750,31,0.6458,0.3750,0.8750,6,0.1250,0.0000,0.2917
+llama3.2:3b,scoped (as built),48,43,0.8958,0.7083,1.0000,43,0.8958,0.7083,1.0000,0,0.0000,0.0000,0.0000
+llama3.2:3b,unscoped enums (ablation),48,40,0.8333,0.6458,0.9792,41,0.8542,0.6667,0.9792,3,0.0625,0.0000,0.1667
+phi4-mini,scoped (as built),48,40,0.8333,0.6458,0.9792,40,0.8333,0.6458,0.9792,0,0.0000,0.0000,0.0000
+phi4-mini,unscoped enums (ablation),48,40,0.8333,0.6458,0.9792,40,0.8333,0.6458,0.9792,3,0.0625,0.0000,0.1875

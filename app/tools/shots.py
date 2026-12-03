@@ -95,7 +95,7 @@ def main() -> None:
         pg.evaluate("document.querySelector('#frame').scrollIntoView()")
         pg.click("[role=tab]:has-text('A2UI')"); pg.wait_for_timeout(2500); pg.click("[role=tab]:has-text('Guard')"); pg.wait_for_timeout(2500); pg.click("[role=tab]:has-text('Model choice')"); pg.wait_for_timeout(1500)
         pg.click(".chip >> text=book a table for 4 on Friday"); pg.wait_for_function("window.__pk.timings.length > 1", timeout=120000); pg.wait_for_timeout(3500)
-        pg.get_by_role("button", name="Book").first.click()
+        pg.get_by_role("button", name="Book", exact=True).first.click()
         pg.wait_for_function("window.__pk.timings.length > 2", timeout=60000); pg.wait_for_timeout(4000)
         vid = pg.video.path(); ctx.close()
         Path(vid).rename(out / "recording-prompt-to-screen.webm")

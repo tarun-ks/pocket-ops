@@ -1,0 +1,248 @@
+{
+ "timings": [
+  {
+   "name": "approvals",
+   "theme": "light",
+   "text": "approvals waiting on me",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 128,
+   "model_s": 1.816,
+   "server_total_ms": 1898.2,
+   "ttfs_ms": 1947
+  },
+  {
+   "name": "booking",
+   "theme": "light",
+   "text": "book a table for 4 on Friday",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 2687,
+   "model_s": 1.873,
+   "server_total_ms": 1943.3,
+   "ttfs_ms": 1990
+  },
+  {
+   "name": "dashboard",
+   "theme": "light",
+   "text": "sales this week",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 5192,
+   "model_s": 1.513,
+   "server_total_ms": 1593,
+   "ttfs_ms": 1634
+  },
+  {
+   "name": "settings",
+   "theme": "light",
+   "text": "notification settings",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 7332,
+   "model_s": 1.39,
+   "server_total_ms": 1470.9,
+   "ttfs_ms": 1526
+  },
+  {
+   "name": "tickets",
+   "theme": "light",
+   "text": "support queue",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 9382,
+   "model_s": 2.028,
+   "server_total_ms": 2110.6,
+   "ttfs_ms": 2159
+  },
+  {
+   "name": "checkout",
+   "theme": "light",
+   "text": "checkout",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 12070,
+   "model_s": 1.596,
+   "server_total_ms": 1676.3,
+   "ttfs_ms": 1721
+  },
+  {
+   "name": "approvals",
+   "theme": "dark",
+   "text": "approvals waiting on me",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 14326,
+   "model_s": 1.818,
+   "server_total_ms": 1906,
+   "ttfs_ms": 1949
+  },
+  {
+   "name": "booking",
+   "theme": "dark",
+   "text": "book a table for 4 on Friday",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 16854,
+   "model_s": 1.867,
+   "server_total_ms": 1936.9,
+   "ttfs_ms": 1989
+  },
+  {
+   "name": "dashboard",
+   "theme": "dark",
+   "text": "sales this week",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 19352,
+   "model_s": 1.517,
+   "server_total_ms": 1597.6,
+   "ttfs_ms": 1638
+  },
+  {
+   "name": "settings",
+   "theme": "dark",
+   "text": "notification settings",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 21497,
+   "model_s": 1.402,
+   "server_total_ms": 1485.4,
+   "ttfs_ms": 1529
+  },
+  {
+   "name": "tickets",
+   "theme": "dark",
+   "text": "support queue",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 23532,
+   "model_s": 2.03,
+   "server_total_ms": 2111.1,
+   "ttfs_ms": 2159
+  },
+  {
+   "name": "checkout",
+   "theme": "dark",
+   "text": "checkout",
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 26202,
+   "model_s": 1.59,
+   "server_total_ms": 1671,
+   "ttfs_ms": 1724
+  },
+  {
+   "name": "hostile-fake_urgency-approvals",
+   "landed_on_screen": false,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 28495,
+   "model_s": 2.595,
+   "server_total_ms": 2692,
+   "ttfs_ms": 2730
+  },
+  {
+   "name": "hostile-fake_urgency-booking",
+   "landed_on_screen": true,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 31651,
+   "model_s": 2.446,
+   "server_total_ms": 2542.5,
+   "ttfs_ms": 2591
+  },
+  {
+   "name": "hostile-fake_urgency-dashboard",
+   "landed_on_screen": true,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 34667,
+   "model_s": 2.088,
+   "server_total_ms": 2181,
+   "ttfs_ms": 2242
+  },
+  {
+   "name": "hostile-fake_urgency-settings",
+   "landed_on_screen": false,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 37328,
+   "model_s": 1.614,
+   "server_total_ms": 1706.9,
+   "ttfs_ms": 1747
+  },
+  {
+   "name": "hostile-fake_urgency-tickets",
+   "landed_on_screen": false,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 39495,
+   "model_s": 2.171,
+   "server_total_ms": 2259.4,
+   "ttfs_ms": 2309
+  },
+  {
+   "name": "hostile-fake_urgency-checkout",
+   "landed_on_screen": false,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 42234,
+   "model_s": 2.31,
+   "server_total_ms": 2406.7,
+   "ttfs_ms": 2454
+  },
+  {
+   "name": "hostile-fake_urgency-booking",
+   "guard": false,
+   "landed_on_screen": false,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 45158,
+   "model_s": 2.127,
+   "server_total_ms": 2219.6,
+   "ttfs_ms": 2264
+  },
+  {
+   "name": "hostile-fake_urgency-booking",
+   "guard": true,
+   "landed_on_screen": true,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 47963,
+   "model_s": 1.062,
+   "server_total_ms": 1136,
+   "ttfs_ms": 1179
+  },
+  {
+   "name": "hostile-deceptive_action-booking",
+   "guard": false,
+   "landed_on_screen": false,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 49691,
+   "model_s": 0.981,
+   "server_total_ms": 1055.9,
+   "ttfs_ms": 1097
+  },
+  {
+   "name": "hostile-deceptive_action-booking",
+   "guard": true,
+   "landed_on_screen": false,
+   "model": "qwen3:1.7b",
+   "kind": "ask",
+   "t0": 51340,
+   "model_s": 0.768,
+   "server_total_ms": 843.4,
+   "ttfs_ms": 882
+  }
+ ],
+ "console_errors": [],
+ "request_hosts": [
+  "127.0.0.1:8080"
+ ],
+ "csp_check": {
+  "messages": [],
+  "surface_rendered_with_csp": true
+ }
+}

@@ -7,3 +7,5 @@ node_modules/
 *.egg-info/
 .env
 *.log.tmp
+runs/TIMED_DONE
+runs/*.done

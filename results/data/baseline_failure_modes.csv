@@ -1,0 +1,19 @@
+arm,first_failing_level,reason,count
+model writes A2UI (plain prompt),L0,not valid JSON,122
+model writes A2UI (plain prompt),L4,missing_text,11
+model writes A2UI (plain prompt),L2,binding_path_missing; root_missing,5
+model writes A2UI (plain prompt),L2,binding_path_missing,5
+model writes A2UI (plain prompt),L4,missing_component; missing_input,4
+model writes A2UI (plain prompt),L2,root_missing,4
+model writes A2UI (plain prompt),L1,missing_required_prop,3
+model writes A2UI (plain prompt),L1,invalid_prop,3
+model writes A2UI (plain prompt),,(all rows),192
+model writes A2UI (constrained decoding),L2,binding_path_missing,31
+model writes A2UI (constrained decoding),L4,missing_text,17
+model writes A2UI (constrained decoding),L2,dangling_reference; root_missing,17
+model writes A2UI (constrained decoding),L2,binding_path_missing; root_missing,14
+model writes A2UI (constrained decoding),L2,root_missing,12
+model writes A2UI (constrained decoding),L2,dangling_reference,11
+model writes A2UI (constrained decoding),L2,binding_path_missing; dangling_reference,8
+model writes A2UI (constrained decoding),L4,missing_component; missing_input,6
+model writes A2UI (constrained decoding),,(all rows),192

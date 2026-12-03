@@ -1,0 +1,4 @@
+qwen3:1.7b   B book-3  task                   L4=1 blocked=0 142.6s tok=35 tpl=booking
+qwen3:1.7b   B appr-3  task                   L4=1 blocked=0 116.8s tok=38 tpl=approvals
+qwen3:1.7b   B dash-3  task                   L4=1 blocked=0 80.1s tok=26 tpl=booking
+done: 3 generations -> runs/probe-B-default-threads.jsonl

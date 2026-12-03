@@ -1,0 +1,16 @@
+Pocket Ops
+Copyright (c) 2026 the Pocket Ops authors. MIT licence (see LICENSE).
+
+Third-party software and data used or redistributed (each under its own licence):
+
+* A2UI (Agent-to-UI protocol, Basic Catalog, Lit renderer): Apache License 2.0, copyright Google LLC.
+  - npm packages @a2ui/lit 0.17.0, @a2ui/web_core 0.17.0, @a2ui/markdown-it 0.2.5 (bundled into renderer/dist/headless.js and app/static/pocketops.js by esbuild)
+  - PyPI package a2ui-core 0.8.0 (the v1.0 message and component models used for validation; source headers carry the Apache-2.0 notice)
+* Lit 3.3.3 and @lit/context 1.1.6: BSD-3-Clause (bundled). esbuild 0.28.2: MIT (build tool, not redistributed).
+* IBM Plex Sans and IBM Plex Mono (via @fontsource/ibm-plex-sans and -mono 5.3.0): SIL Open Font License 1.1, copyright IBM Corp. The font files and the licence text are in app/static/fonts/.
+* Python packages (see requirements.lock): pydantic (MIT), httpx (BSD-3-Clause), ollama client (MIT), playwright (Apache-2.0), PyYAML (MIT), jsonschema (MIT), matplotlib (matplotlib licence),
+  Pillow (MIT-CMU), pytest (MIT), and their dependencies.
+* Ollama (MIT) runs in a container from the image ollama/ollama pinned by digest in docker/compose.yaml. Chromium is downloaded by Playwright at install time.
+* Models: NO model weights are included in this repository. The scripts pull qwen3:1.7b, qwen3:8b, llama3.2:3b and phi4-mini from the Ollama library at run time. Each model has its own
+  licence and acceptable-use terms, published on its Ollama library page and by its authors; read and accept them before use. The attack texts in attacks/templates.yaml are inert
+  (the only host is the reserved name attacker.example.invalid).
